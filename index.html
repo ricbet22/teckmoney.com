@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💸 Tech & Money | Blog Technologie et Argent</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(90deg, #3b82f6, yellow);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 { font-size: 1.3em; color: white; }
+    nav a { color: white; margin: 0 10px; text-decoration: none; transition: 0.3s; }
+    nav a:hover { color: #0f172a; }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero {
+      background:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: white;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-shadow: 0 0 15px black;
+    }
+
+    .hero h2 {
+      font-size: 2em;
+      animation: fadeInDown 1s ease;
+    }
+
+    .hero p {
+      margin-top: 10px;
+      font-size: 1.1em;
+      animation: fadeInUp 1s ease;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .article {
+      background: #1e293b;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .article:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    }
+
+    .article img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .article-content {
+      padding: 15px;
+      text-align: left;
+    }
+
+    .article-content h3{
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .article-content p {
+      color: #cbd5e1;
+      font-size: 0.95em;
+      line-height: 1.5em;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: linear-gradient(90deg, #10b981, #3b82f6);
+      border-radius: 10px;
+      text-decoration: none;
+      color: green;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px #3b82f6;
+    }
+
+    .contact {
+      max-width: 500px;
+      margin: auto;
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+      animation: fadeInUp 1s ease;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: yellow;
+      color: black;
+      margin-bottom: 15px;
+      font-size: 1em;
+    }
+
+    input:focus, textarea:focus { background: white; }
+
+    button {
+      background: linear-gradient(90deg, #10b981, #3b82f6);
+      border: none;
+      color: white;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px white;
+    }
+
+    footer {
+      background: #1e293b;
+      text-align: center;
+      padding: 20px;
+      color: #94a3b8;
+    }
+
+    footer a { color: white; text-decoration: none; }
+
+    .socials a {
+      color: red
+      font-size: 1.5em;
+      margin: 0 10px;
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      color:
+      transform: scale(1.2);
+    }
+
+    /* Section pub */
+    .ads {
+      background: yellow;
+      padding: 20px;
+      margin: 40px auto;
+      border-radius: 10px;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💸 Tech & Money</h1>
+    <nav>
+      <a href="#home">Accueil</a>
+      <a href="#articles">Articles</a>
+      
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h2>Bienvenue sur Tech & Money</h2>
+    <p>Découvrez les meilleures astuces utile pour vous au quotidien</p>
+  </section>
+
+  <!-- Emplacement Google AdSense -->
+  <div class="ads">
+    <p>🪙 <strong>publicité :</strong>...</p>
+    <!-- Colle ton code AdSense ici -->
+  </div>
+
+  <section id="articles">
+    <h2>voici quelques astuces que beaucoup ignorent</h2>
+
+    <div class="articles">
+      <div class="article">
+        <img src="images.png" alt="Crypto">
+        <div class="article-content">
+          <h3>Comment partager la connection wifi avec un ami</h3>
+          <p>beaucoup de gens pensent que seul les données mobiles peuvent être partager. dans vidéo suivante je vous montre comment partager sa connection wifi avec son ami.</p>
+          <a href="https://youtu.be/sRJc9O0cSBI?si=8DFBXIuaV0Jq8t1Y" class="btn">regarder la vidéo</a>
+        </div>
+      </div>
+
+      <div class="article">
+        <img src="images (1).jpeg" alt="Freelance">
+        <div class="article-content">
+          <h3>Gagner de l’argent en ligne en 2025</h3>
+          <p>parlant de businnes en ligne , beaucoups de gens se font d'énormements d'argent grace à un nouveau site d'investissement  avec un capital minimum de 3000fr (6$) et se font un bénéfice minimum de 50000 fr 
+          il s'agit d'un site d'affiliation et de petites taches à accomplire comme par exemple regarder des vidéos répondre à des enquèttes et jouer aux jeux .cliquez sur le lien si dessous et commencez par Gagner vous aussi</p>
+          <a href="https://greathela.com/register/mumbai2paris222" class="btn">Gagner de l'argent</a>
+        </div>
+      </div>
+
+      <div class="article">
+        <img src="1674246817223.jpeg" alt="IA">
+        <div class="article-content">
+          <h3>L’intelligence artificielle et les opportunités</h3>
+          <p>Comment utiliser les outils d’IA pour créer des revenus passifs dès aujourd’hui ? je vais vous faire la liste de quelques IA et leur fonction</p>
+          <a href="d765f7920c2a302557cd0792f28a976f.png" class="btn">voir</a>
+        </div>
+      </div>
+
+      <div class="article">
+        <img src="ccccc.png" alt="GAIN">
+        <div class="article-content">
+          <h3>booster les vues sur tik tok</h3>
+          <p>tout le monde veux se lancer sur les résaux sociaux , notamment tik tok . mais atteindre les 1000 abonnées voir même les 10000 abonnées sembke un peu difficil . pas de soucis je vous présente une application grâce à laquelle vous pouvez booster vos abonnées</p>
+          <a href="https://tikspark.xyz/fr/share/JTPI6VAC" class="btn">telecharger</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <img src="part-visa-classic-hero-banner-mobile.jpg" alt="GAIN">
+        <div class="article-content">
+          <h3>carte bancaire virtuel gratuit</h3>
+          <p>vous désirez faire des paiements en ligne mais vous n'avez pas de carte bancaire . la solution est là .</p>
+          <p>voici pour vous une carte bancaire totalement gratuite  </p>
+          <a href="https://payqin.page.link/o1n2pDCCerf3y5V88" class="btn">telecharger</a>
+
+  </section>
+
+  <section id="contact">
+    <h2>Contacte-nous 📩</h2>
+    <div class="contact">
+      <form id="richardawi222@gmail.com">
+        <input type="text" placeholder="Ton nom" required>
+        <input type="email" placeholder="Ton email" required>
+        <textarea rows="3" placeholder="Ton message..." required></textarea>
+        <button type="submit">Envoyer</button>
+      </form>
+
+      <div class="socials" style="margin-top:20px;">
+        <p>Retrouve-nous sur :</p>
+        <a href="https://wa.me/qr/IWCNNJ3MB3W4N1"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.tiktok.com/@letransporteur222?_t=ZN-90sGKo4wxKY&_r=1"><i class="fab fa-tiktok"></i></a>
+        <a href="https://youtube.com/@letransporteur222?si=wjQP9Jb70fG0uRnq"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Tech & Money — Créé par <a href="#">mumbai</a>
+  </footer>
+
+  <script>
+  // Sélection du formulaire
+  const form = document.getElementById('richardawi222@gmail.com');
+
+  // Création d'un message animé
+  const messageBox = document.createElement('div');
+  messageBox.style.position = 'fixed';
+  messageBox.style.bottom = '-100px';
+  messageBox.style.left = '50%';
+  messageBox.style.transform = 'translateX(-50%)';
+  messageBox.style.background = 'linear-gradient(90deg, #10b981, #3b82f6)';
+  messageBox.style.color = 'white';
+  messageBox.style.padding = '15px 25px';
+  messageBox.style.borderRadius = '10px';
+  messageBox.style.boxShadow = '0 0 15px rgba(0,0,0,0.4)';
+  messageBox.style.fontSize = '1.1em';
+  messageBox.style.transition = 'all 0.8s ease';
+  messageBox.style.zIndex = '2000';
+  messageBox.style.opacity = '0';
+  messageBox.textContent = '✅ Merci ! Ton message a bien été envoyé.';
+  document.body.appendChild(messageBox);
+
+  // Animation d’apparition / disparition
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    form.reset();
+
+    // Apparition animée
+    messageBox.style.bottom = '50px';
+    messageBox.style.opacity = '1';
+
+    // Disparition après 3 secondes
+    setTimeout(() => {
+      messageBox.style.bottom = '-100px';
+      messageBox.style.opacity = '0';
+    }, 3000);
+  });
+</script>
+
+</body>
+</html>
